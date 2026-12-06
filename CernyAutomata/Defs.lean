@@ -436,9 +436,13 @@ def FranklSubsetCompBound {Q α : Type*} [Fintype Q] [DecidableEq Q] (A : DFA Q 
       w.length ≤ (Fintype.card Q - S.card + 1) * (Fintype.card Q - S.card + 2) / 2 ∧
       IsCompWord A S w
 
-/-- Atomic external published theorem (Pin 1983; Klyachko–Rystsov–Spivak 1987):
+/-- Atomic external theorem (original claim in Pin's 1981 thesis and Pin 1983,
+    Ann. Discrete Math. 17, 535–548, which did not publish a self-contained proof;
+    publicly available self-contained proof in de Bondt, arXiv:1811.11660, v1 2018 / v3 2022;
+    strengthening the `(n^3 - n)/6` subset-compression bound of Frankl 1982 and
+    Klyachko–Rystsov–Spivak 1987 by `-1` for `n ≥ 4`):
     every synchronizing `n`-state DFA with `n ≥ 4` admits a word of length at most `9`
-    reaching image cardinality at most `n - 3` (corank `≥ 3`). -/
+    reaching image cardinality (rank) at most `n - 3` (corank `≥ 3`). -/
 def PinRank3Bound {Q α : Type*} [Fintype Q] [DecidableEq Q] (A : DFA Q α) : Prop :=
   4 ≤ Fintype.card Q →
     ∃ w : List α, w.length ≤ 9 ∧ (imgSet A w Finset.univ).card ≤ Fintype.card Q - 3

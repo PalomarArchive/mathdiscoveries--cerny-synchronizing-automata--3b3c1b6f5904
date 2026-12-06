@@ -37,7 +37,8 @@ DFA-level linear-algebraic and combinatorial glue directly in pure-kernel Lean 4
    `|Q| - |T|` that either avoids `T` from `S` or compresses `S`.
 2. **`pin_frankl_dfa_bound`:** Derives `rt(A) ≤ pinFrankl n` for every synchronizing `n`-state
    DFA (`n ≥ 1`), conditional solely on the atomic external theorems `FranklSubsetCompBound A`
-   (Frankl 1982) and `PinRank3Bound A` (Pin 1983, `λ_3 ≤ 9` for `n ≥ 4`), including telescoping
+   (Frankl 1982) and `PinRank3Bound A` (Pin 1981 thesis / 1983; self-contained proof in
+   de Bondt 2018/2022, `arXiv:1811.11660`; `λ_3 ≤ 9` for `n ≥ 4`), including telescoping
    and Pin's `-1` small-corank saving.
 3. **`as24_sinkfree_dfa_bound_ge_159`:** Constructs a valid `SinkFreeCorankProfile |Q|` directly
    from any synchronizing sink-free `DFA Q α` (`|Q| ≥ 159`) conditional solely on the single
@@ -994,7 +995,8 @@ theorem szykula_lemma2 {Q α : Type*} [Fintype Q] [DecidableEq Q]
 
 /-- **DFA-Level Pin–Frankl Bound (All `n ≥ 1`):**
     Conditional solely on the atomic external theorems `FranklSubsetCompBound A` (Frankl 1982)
-    and `PinRank3Bound A` (Pin 1983, `λ_3 ≤ 9` for `n ≥ 4`), every synchronizing `n`-state DFA
+    and `PinRank3Bound A` (Pin 1981 thesis / 1983; self-contained proof in
+    de Bondt 2018/2022, `arXiv:1811.11660`; `λ_3 ≤ 9` for `n ≥ 4`), every synchronizing `n`-state DFA
     satisfies `rt(A) ≤ pinFrankl n`. -/
 theorem pin_frankl_dfa_bound {Q α : Type*} [Fintype Q] [DecidableEq Q]
     (A : DFA Q α) (hn : 1 ≤ Fintype.card Q) (hsync : IsSynchronizing A)
