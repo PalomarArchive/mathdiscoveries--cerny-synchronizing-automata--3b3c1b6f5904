@@ -12,34 +12,40 @@ public import CernyAutomata.Basic
 import Mathlib.Tactic
 
 /-!
-# Certified Extremal Finite DFA Witnesses
+# Certified Finite DFA Witnesses with Exact Thresholds
 
-Pure-kernel (zero `native_decide`) 1-Lipschitz BFS distance-potential verifier and certified
-extremal DFA witnesses from the companion paper:
+Pure-kernel (zero `native_decide`) 1-Lipschitz BFS distance-potential verifier and seven
+individual finite DFA witnesses with certified exact thresholds from the companion paper
+(this module certifies exact thresholds for each individual automaton; class-wide maxima
+in Lean are proved separately only for arbitrary-alphabet sink DFAs `n(n - 1)/2` for
+`n ≥ 2` in `Basic.lean` and binary sink DFAs for `n = 2..5` in `Sink5Bound.lean`, not for
+`n = 6` binary sink or the Eulerian/avoiding classes):
 
 - **Verified bitmask distance-potential engine (`stepMask`, `evalMask`, `evalMask_dist_le`,
   `sync_lower_of_distCert`, `avoid_lower_of_distCert`)**: proves soundness of any 1-Lipschitz
   subset-bitmask distance table `dist : Array ℕ` satisfying `dist[2^n - 1] = 0` and
   `dist[stepMask A m a] ≤ dist[m] + 1`, certifying exact lower bounds on $\operatorname{rt}(\mathcal{A})$
   and $\operatorname{at}(\mathcal{A}, q)$ in milliseconds inside the Lean 4 kernel.
-- **Binary Eulerian $n = 4$ extremals (refuting the naive bound `4`):**
+- **Binary Eulerian $n = 4$ witnesses (refuting the naive bound `4`):**
   - `eul4Witness1`: $a = (0, 0, 3, 2)$, $b = (1, 2, 3, 1)$ — certified `IsEulerian` and
     exact $\operatorname{rt} = 5$ (attained by `abaab`).
   - `eul4Witness2`: $a = (0, 2, 0, 3)$, $b = (1, 1, 3, 2)$ — certified `IsEulerian` and
     exact $\operatorname{rt} = 5$ (attained by `aabaa`).
-- **Ternary $n = 3$ avoiding extremal $\mathcal{T}_3^{\mathrm{av}}$:**
+- **Ternary $n = 3$ avoiding witness $\mathcal{T}_3^{\mathrm{av}}$:**
   $a = (1, 0, 0)$, $b = (0, 2, 1)$, $c = (0, 1, 0)$ — certified exact
   $\operatorname{at}(\mathcal{T}_3^{\mathrm{av}}, 0) = 4 = 2n - 2$ (attained by `abca`)
   and exact $\operatorname{rt}(\mathcal{T}_3^{\mathrm{av}}) = 3$ (attained by `abc`).
-- **Binary Eulerian $n = 6$ unique extremal:**
+- **Binary Eulerian $n = 6$ witness:**
   `eul6Witness`: $a = (0, 1, 3, 4, 3, 2)$, $b = (1, 2, 0, 5, 4, 5)$ — certified `IsEulerian`
   and exact $\operatorname{rt} = 14$.
-- **Binary Eulerian $n = 7$ Martyugin extremal:**
+- **Binary Eulerian $n = 7$ Martyugin witness:**
   `martyugin7Witness`: $a = (0, 2, 1, 0, 4, 6, 5)$, $b = (1, 3, 4, 5, 2, 3, 6)$ — certified
   `IsEulerian` and exact $\operatorname{rt} = 22$.
-- **Binary sink alphabet-drop witnesses:**
-  - `sink5Witness` ($n = 5$): certified sink state `0` and exact $\operatorname{rt} = 9 < 10$.
-  - `sink6Witness` ($n = 6$): certified sink state `0` and exact $\operatorname{rt} = 13 < 15$.
+- **Binary sink witnesses:**
+  - `sink5Witness` ($n = 5$): certified sink state `0` and exact $\operatorname{rt} = 9 < 10$
+    (matching the class-wide binary sink maximum proved in `Sink5Bound.lean`).
+  - `sink6Witness` ($n = 6$): certified single automaton with sink state `0` and exact
+    $\operatorname{rt} = 13 < 15$ (no class-wide $n = 6$ binary sink maximum is proved in Lean).
 -/
 
 @[expose] public section
@@ -298,7 +304,7 @@ private lemma all_bool_mem (b : Bool) : b ∈ ([false, true] : List Bool) := by
 private lemma all_fin3_mem (c : Fin 3) : c ∈ ([0, 1, 2] : List (Fin 3)) := by
   fin_cases c <;> simp
 
-/-! ### Binary Eulerian $n = 4$ Extremal Witnesses (Refuting the Bound `4`) -/
+/-! ### Binary Eulerian $n = 4$ Witnesses (Refuting the Bound `4`) -/
 
 def eul4Dist1 (m : ℕ) : ℕ :=
   (#[99, 6, 5, 99, 6, 3, 3, 99, 7, 4, 2, 99, 4, 1, 1, 0]).getD m 99
@@ -322,7 +328,7 @@ theorem eul4Witness1_exact_rt : HasExactResetThreshold eul4Witness1 5 := by
 theorem eul4Witness2_isEulerian : IsEulerian eul4Witness2 := by
   unfold IsEulerian; decide
 
-/-- Second non-isomorphic binary Eulerian $n = 4$ extremal achieving exact $\operatorname{rt} = 5$
+/-- Second binary Eulerian $n = 4$ witness achieving exact $\operatorname{rt} = 5$
     via `aabaa`. -/
 theorem eul4Witness2_exact_rt : HasExactResetThreshold eul4Witness2 5 := by
   constructor
@@ -331,12 +337,12 @@ theorem eul4Witness2_exact_rt : HasExactResetThreshold eul4Witness2 5 := by
   · exact sync_lower_of_distCert eul4Witness2 [false, true] all_bool_mem eul4Dist2 5
       (by decide) (by decide)
 
-/-! ### Ternary $n = 3$ Avoiding Extremal $\mathcal{T}_3^{\mathrm{av}}$ -/
+/-! ### Ternary $n = 3$ Avoiding Witness $\mathcal{T}_3^{\mathrm{av}}$ -/
 
 def tern3Dist (m : ℕ) : ℕ :=
   (#[99, 3, 4, 1, 5, 2, 99, 0]).getD m 99
 
-/-- **Ternary $n = 3$ Avoiding Extremal:**
+/-- **Ternary $n = 3$ Avoiding Witness:**
     $\mathcal{T}_3^{\mathrm{av}}$ has exact avoiding threshold $\operatorname{at}(\mathcal{T}_3^{\mathrm{av}}, 0) = 4 = 2n - 2$
     (attained by `abca`) and exact reset threshold $\operatorname{rt}(\mathcal{T}_3^{\mathrm{av}}) = 3$
     (attained by `abc`). -/
@@ -351,7 +357,7 @@ theorem tern3AvoidWitness_exact_at_and_rt :
   · exact sync_lower_of_distCert tern3AvoidWitness [0, 1, 2] all_fin3_mem tern3Dist 3
       (by decide) (by decide)
 
-/-! ### Binary Eulerian $n = 6$ Unique Extremal & $n = 7$ Martyugin Extremal -/
+/-! ### Binary Eulerian $n = 6$ Witness & $n = 7$ Martyugin Witness -/
 
 /-- Explicit shortest synchronizing word of length `14` for `eul6Witness`. -/
 def eul6SyncWord : List Bool :=
@@ -368,7 +374,7 @@ def eul6Dist (m : ℕ) : ℕ :=
 theorem eul6Witness_isEulerian : IsEulerian eul6Witness := by
   unfold IsEulerian; decide
 
-/-- **Binary Eulerian $n = 6$ Unique Extremal:**
+/-- **Binary Eulerian $n = 6$ Witness:**
     `eul6Witness` is Eulerian and has exact reset threshold `14`. -/
 theorem eul6Witness_exact_rt : HasExactResetThreshold eul6Witness 14 := by
   constructor
@@ -400,7 +406,7 @@ def martyugin7Dist (m : ℕ) : ℕ :=
 theorem martyugin7Witness_isEulerian : IsEulerian martyugin7Witness := by
   unfold IsEulerian; decide
 
-/-- **Martyugin's Binary Eulerian $n = 7$ Extremal:**
+/-- **Martyugin's Binary Eulerian $n = 7$ Witness:**
     exact reset threshold `22`. -/
 theorem martyugin7Witness_exact_rt : HasExactResetThreshold martyugin7Witness 22 := by
   constructor
@@ -434,7 +440,7 @@ theorem sink5Witness_sink_and_exact_rt :
   · exact sync_lower_of_distCert sink5Witness [false, true] all_bool_mem sink5Dist 9
       (by decide) (by decide)
 
-/-- Binary sink $n = 6$ witness has sink `0` and exact $\operatorname{rt} = 13 < 15 = \frac{6 \cdot 5}{2}$. -/
+/-- Binary sink $n = 6$ witness: single 6-state binary DFA with sink `0` and exact $\operatorname{rt} = 13 < 15 = \frac{6 \cdot 5}{2}$ (no class-wide $n = 6$ binary sink maximum is proved in Lean). -/
 theorem sink6Witness_sink_and_exact_rt :
     IsSinkState sink6Witness 0 ∧ HasExactResetThreshold sink6Witness 13 := by
   refine ⟨by intro a; cases a <;> rfl, ?_, ?_⟩

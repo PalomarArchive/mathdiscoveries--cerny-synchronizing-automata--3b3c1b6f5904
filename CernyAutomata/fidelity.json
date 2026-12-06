@@ -2,7 +2,7 @@
   "schema_version": 2,
   "target": "CernyAutomata",
   "spec_module": "Challenge",
-  "sources_sha256": "861aea97347e27c062768a3248a4466d64736dff54112530bda591b845e805b0",
+  "sources_sha256": "c3d00e2ef53b156513470a1c94f1659fe9f2206e8cd144d87cb0036d2d2545e9",
   "scope": "Class G2/G4 covers 82 compared theorem statements in Challenge.lean and comparator.json. C05–C86 match those statements exactly. Four constant-arithmetic helper lemmas remain proved in CernyAutomata/PrimalDualBarrier.lean outside Challenge.lean and comparator.json. E1–E5 track five unformalized outside-Lean barriers.",
   "external_hypotheses": [],
   "claims": [
@@ -938,7 +938,7 @@
       "claim_id": "E3",
       "is_main": false,
       "role": "outside_lean_barrier",
-      "informal_statement": "Canonical `S_n × S_2` isomorphism classification and subset-BFS across `10,180` strongly connected synchronizing binary DFAs at `n = 5` (OEIS `A245686`; `10,599` cumulative for `n ≤ 5`, vs. `10,701` strongly connected classes at `n = 5` without requiring synchronization), `4,129` binary Eulerian synchronizing DFAs at `n = 6` (`4,549` cumulative for `n ≤ 6`, replayed in `paper/recompute.py`; the `n = 7` count `59,273` is reported in the manuscript outside `paper/recompute.py`, while `martyugin7Witness` is certified in Lean 4), and `34,265` general binary synchronizing classes at `n = 5` (OEIS `A230401`; `35,436` cumulative for `n ≤ 5`) exceed pure-kernel Lean reduction scale and remain deterministic integer Python certificates while the extremal witnesses `eul4Witness1`, `eul4Witness2`, `tern3AvoidWitness`, `eul6Witness`, and `martyugin7Witness` are certified in Lean 4 (`../BARRIERS.md` §2.2).",
+      "informal_statement": "Canonical `S_n × S_2` isomorphism classification and subset-BFS across `10,180` strongly connected synchronizing binary DFAs at `n = 5` (OEIS `A245686`; `10,599` cumulative for `n ≤ 5`, vs. `10,701` strongly connected classes at `n = 5` without requiring synchronization), `4,129` binary Eulerian synchronizing DFAs at `n = 6` (`4,549` cumulative for `n ≤ 6`, replayed in `paper/recompute.py`; the `n = 7` count `59,273` is reported in the manuscript outside `paper/recompute.py`, while `martyugin7Witness` is certified in Lean 4), and `34,265` general binary synchronizing classes at `n = 5` (OEIS `A230401`; `35,436` cumulative for `n ≤ 5`) exceed pure-kernel Lean reduction scale and remain deterministic integer Python certificates while the individual finite DFA witnesses `eul4Witness1`, `eul4Witness2`, `tern3AvoidWitness`, `eul6Witness`, and `martyugin7Witness` have certified exact thresholds in Lean 4 (class-wide optimality for those Eulerian and avoiding classes is established only in the external censuses above, not in Lean; `../BARRIERS.md` §2.2).",
       "lean_theorem": "",
       "lean_statement_sha256": "",
       "nonvacuous_witness": "",
